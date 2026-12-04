@@ -3,611 +3,627 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enciclopédia Quase Humana - RH</title>
-    <!-- Carregando Tailwind CSS -->
+    <title>Assistente de RH — Demiplié</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fonte Inter do Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Ícones Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                    },
-                    colors: {
-                        rh: {
-                            50: '#FAF5FF',
-                            100: '#F3E8FF',
-                            200: '#E9D5FF',
-                            300: '#D8B4FE',
-                            400: '#C084FC',
-                            500: '#A855F7',
-                            600: '#9333EA',
-                            700: '#7E22CE',
-                            800: '#6B21A8',
-                            900: '#581C87',
-                            950: '#3B0764',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Estilização personalizada da barra de rolagem para o tema roxo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+        }
+        /* Barra de rolagem minimalista preto e branco */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #FAF5FF;
+            background: #FFFFFF;
         }
         ::-webkit-scrollbar-thumb {
-            background: #D8B4FE;
+            background: #D4D4D4;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #A855F7;
+            background: #000000;
         }
-        
-        /* Animação suave para entrada de mensagens */
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* Animação de digitação do bot */
+        @keyframes pulseDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
         }
-        .message-anim {
-            animation: fadeSlideUp 0.3s ease-out forwards;
-        }
-
-        /* Animação dos pontinhos de digitação */
         .typing-dot {
-            animation: typingBounce 1.4s infinite ease-in-out both;
+            animation: pulseDot 1.4s infinite ease-in-out both;
         }
         .typing-dot:nth-child(1) { animation-delay: -0.32s; }
         .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typingBounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
     </style>
 </head>
-<body class="bg-gradient-to-br from-rh-950 via-rh-900 to-purple-950 min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6 font-sans text-slate-800 antialiased">
+<body class="h-screen flex flex-col overflow-hidden bg-white text-black antialiased selection:bg-black selection:text-white">
 
-    <!-- Container Principal do Aplicativo -->
-    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col h-[92vh] sm:h-[88vh] border border-rh-300/30">
-        
-        <!-- Cabeçalho Roxo -->
-        <header class="bg-gradient-to-r from-rh-900 via-rh-800 to-rh-700 text-white px-4 sm:px-6 py-4 flex items-center justify-between shadow-md z-10">
-            <div class="flex items-center gap-3 sm:gap-4">
-                <!-- Avatar Institucional do Bot -->
-                <div class="relative">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-rh-100/15 backdrop-blur-sm border border-rh-300/40 flex items-center justify-center shadow-inner">
-                        <i data-lucide="bot" class="w-6 h-6 sm:w-7 sm:h-7 text-rh-200"></i>
-                    </div>
-                    <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 border-2 border-rh-900 rounded-full" title="Online"></span>
-                </div>
+    <!-- Cabeçalho Principal -->
+    <header class="border-b border-neutral-200 bg-white px-4 sm:px-6 py-3 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center gap-3.5">
+            <!-- Botão Menu Mobile -->
+            <button id="mobileMenuBtn" onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl border border-neutral-200 hover:bg-black hover:text-white transition-colors" aria-label="Abrir menu de perguntas">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+
+            <!-- Logotipo Vetorial Fiel Demiplié -->
+            <div class="flex items-center gap-3">
+                <svg class="w-12 h-12 shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Demiplié">
+                    <!-- Círculo Preto Sólido -->
+                    <circle cx="100" cy="100" r="96" fill="#000000"/>
+                    <!-- Ícone Estilizado da Letra D -->
+                    <g fill="#FFFFFF">
+                        <!-- Haste inclinada interna -->
+                        <polygon points="73,67 86,67 74,104 61,104"/>
+                        <!-- Arco e topo estilizado do D -->
+                        <path d="M 66,52 L 106,52 C 132,52 143,66 136,85 C 129,102 111,106 84,106 L 78,106 L 82,95 L 94,95 C 109,95 119,91 123,80 C 127,69 120,62 103,62 L 73,62 Z"/>
+                    </g>
+                    <!-- Tipografia DEMIPLIÉ -->
+                    <text x="100" y="137" fill="#FFFFFF" font-family="'Inter', Arial, sans-serif" font-weight="600" font-size="18.5" letter-spacing="4.2" text-anchor="middle">DEMIPLIÉ</text>
+                </svg>
+
                 <div>
-                    <h1 class="text-base sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                        Enciclopédia Quase Humana - RH
-                    </h1>
-                    <p class="text-xs sm:text-sm text-rh-200 flex items-center gap-1.5 mt-0.5">
-                        <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-rh-300 shrink-0"></i>
-                        <span>Fontes: Sólides, Governo Federal e diretrizes da CLT</span>
-                    </p>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-bold text-base sm:text-lg tracking-tight text-black">Assistente de RH</h1>
+                        <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-neutral-300 text-neutral-700">
+                            <span class="w-1.5 h-1.5 rounded-full bg-black"></span>
+                            Online
+                        </span>
+                    </div>
+                    <p class="text-xs text-neutral-500">Ballet • Natação • Corrida • Performance</p>
                 </div>
-            </div>
-
-            <!-- Botões de Ação no Cabeçalho -->
-            <div class="flex items-center gap-2">
-                <button onclick="openPythonModal()" class="flex items-center gap-1.5 bg-rh-950/50 hover:bg-rh-950/80 text-rh-100 border border-rh-400/30 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm" title="Ver código-fonte em Python">
-                    <i data-lucide="code-2" class="w-4 h-4 text-rh-300"></i>
-                    <span class="hidden sm:inline">Código Python</span>
-                </button>
-                <button onclick="resetChat()" class="p-2 bg-white/10 hover:bg-white/20 text-rh-100 rounded-xl transition-all cursor-pointer" title="Limpar conversa">
-                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                </button>
-            </div>
-        </header>
-
-        <!-- Barra de Sugestões Rápidas (Chips clicáveis) -->
-        <div class="bg-rh-50 border-b border-rh-200/80 px-4 py-2.5">
-            <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-rh-800 flex items-center gap-1">
-                    <i data-lucide="sparkles" class="w-3 h-3 text-rh-600"></i>
-                    Perguntas Rápidas da Base de Conhecimento (clique para enviar):
-                </span>
-                <button onclick="toggleAllQuestions()" id="toggle-chips-btn" class="text-xs font-medium text-rh-700 hover:text-rh-900 underline cursor-pointer">
-                    Ver todas (13)
-                </button>
-            </div>
-            <div id="quick-chips" class="flex gap-2 overflow-x-auto pb-1.5 transition-all">
-                <!-- Chips inseridos dinamicamente via JavaScript -->
             </div>
         </div>
 
-        <!-- Área Principal de Mensagens -->
-        <main id="chat-container" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-gradient-to-b from-rh-50/40 to-white">
-            <!-- Mensagem de Boas-vindas Inicial da Interface -->
-            <div class="flex items-start gap-3 message-anim max-w-2xl">
-                <div class="w-9 h-9 rounded-2xl bg-rh-700 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                    <i data-lucide="bot" class="w-5 h-5"></i>
+        <!-- Ações do Cabeçalho -->
+        <div class="flex items-center gap-2">
+            <button onclick="clearChat()" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-neutral-200 text-xs font-medium text-neutral-700 hover:border-black hover:text-black transition-colors flex items-center gap-1.5" title="Reiniciar conversa">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span class="hidden md:inline">Nova Conversa</span>
+            </button>
+
+            <button onclick="openPythonModal()" class="px-3 py-2 rounded-xl bg-black text-white text-xs font-medium hover:bg-neutral-800 transition-colors flex items-center gap-1.5 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                </svg>
+                <span>Código Python & Canva</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Área Principal (Sidebar + Chat) -->
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <!-- Overlay Mobile para Sidebar -->
+        <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden backdrop-blur-[1px]"></div>
+
+        <!-- Barra Lateral: 15 Perguntas Frequentes Pré-Prontas -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 w-80 max-w-[85vw] bg-white border-r border-neutral-200 flex flex-col z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+            <div class="p-4 border-b border-neutral-200 flex items-center justify-between">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-black">Guia Rápido de RH</h2>
+                    <p class="text-[11px] text-neutral-500 mt-0.5">15 tópicos essenciais da Demiplié</p>
                 </div>
-                <div class="bg-rh-100/90 text-rh-950 border border-rh-200 rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
-                    <p class="text-sm sm:text-[15px] leading-relaxed">
-                        Bem-vindo(a) ao ambiente interativo de estudos de <strong>Recursos Humanos</strong>! 💜<br>
-                        Experimente digitar <strong>"olá"</strong>, clicar em uma das perguntas sugeridas acima ou fazer qualquer dúvida sobre RH, legislação trabalhista (CLT) e gestão de pessoas.
-                    </p>
-                    <span class="text-[10px] text-rh-700/70 mt-1.5 block font-medium">Assistente Virtual • Base RH & IA</span>
+                <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg hover:bg-neutral-100">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Filtro rápido na sidebar -->
+            <div class="p-3 border-b border-neutral-100">
+                <div class="relative">
+                    <input type="text" id="faqFilter" oninput="filterFaqList(this.value)" placeholder="Filtrar tópicos..." class="w-full text-xs pl-8 pr-3 py-2 rounded-xl border border-neutral-200 focus:outline-none focus:border-black transition-colors bg-neutral-50 focus:bg-white">
+                    <svg class="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
                 </div>
+            </div>
+
+            <!-- Lista de 15 Perguntas -->
+            <div id="faqListContainer" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+                <!-- Preenchido via JavaScript -->
+            </div>
+
+            <!-- Rodapé Institucional Sidebar -->
+            <div class="p-3.5 border-t border-neutral-200 bg-neutral-50/70">
+                <p class="text-[11px] text-neutral-600 leading-relaxed">
+                    <strong class="text-black">Outras dúvidas?</strong> Pergunte no chat sobre férias, CLT, 13º, FGTS ou benefícios. Baseado na <strong>CLT</strong>, <strong>Gov.br</strong> e <strong>Sólides</strong>.
+                </p>
+            </div>
+        </aside>
+
+        <!-- Área Central de Conversa -->
+        <main class="flex-1 flex flex-col bg-white min-w-0">
+
+            <!-- Histórico de Mensagens -->
+            <div id="chatMessages" class="flex-1 overflow-y-auto px-4 sm:px-8 py-6 space-y-6">
+                <!-- Mensagem Inicial de Boas-vindas -->
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex items-start gap-3.5">
+                        <!-- Avatar Mini Logo -->
+                        <div class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                            <span class="font-bold text-sm tracking-tighter">D</span>
+                        </div>
+                        <div class="flex-1 space-y-3">
+                            <div class="bg-white border border-neutral-200 rounded-2xl rounded-tl-sm p-4 sm:p-5 shadow-xs">
+                                <p class="text-sm sm:text-[15px] leading-relaxed text-black">
+                                    Olá! Seja bem-vinda(o) ao assistente de RH da <strong>Demiplié</strong> — feito sob medida para acompanhar cada movimento da sua jornada por aqui.
+                                </p>
+                                <p class="text-xs sm:text-sm text-neutral-600 mt-2.5 leading-relaxed">
+                                    Diga <strong>"Olá"</strong>, escolha um dos temas no menu lateral ou pergunte qualquer dúvida sobre rotinas internas, carreira, <strong>CLT</strong>, <strong>Governo Federal</strong> ou práticas da <strong>Sólides</strong>.
+                                </p>
+
+                                <!-- Chips de Sugestão Rápida -->
+                                <div class="mt-4 pt-3.5 border-t border-neutral-100">
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 block mb-2">Sugestões rápidas:</span>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="sendPredefinedMessage('Olá')" class="text-xs px-3 py-1.5 rounded-full border border-black bg-black text-white hover:bg-neutral-800 transition-colors">
+                                            👋 Dizer "Olá"
+                                        </button>
+                                        <button onclick="sendPredefinedMessage('O que é um plano de carreira?')" class="text-xs px-3 py-1.5 rounded-full border border-neutral-300 hover:border-black hover:bg-black hover:text-white transition-colors">
+                                            Plano de carreira
+                                        </button>
+                                        <button onclick="sendPredefinedMessage('Qual a diferença entre Salário e Remuneração?')" class="text-xs px-3 py-1.5 rounded-full border border-neutral-300 hover:border-black hover:bg-black hover:text-white transition-colors">
+                                            Salário vs. Remuneração
+                                        </button>
+                                        <button onclick="sendPredefinedMessage('O que são Missão, Visão e Valores?')" class="text-xs px-3 py-1.5 rounded-full border border-neutral-300 hover:border-black hover:bg-black hover:text-white transition-colors">
+                                            Missão, Visão e Valores
+                                        </button>
+                                        <button onclick="sendPredefinedMessage('Como funciona o cálculo de férias segundo a CLT?')" class="text-xs px-3 py-1.5 rounded-full border border-neutral-300 hover:border-black hover:bg-black hover:text-white transition-colors">
+                                            Dúvida CLT: Férias
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra Inferior de Envio -->
+            <div class="border-t border-neutral-200 bg-white px-4 sm:px-8 py-4 shrink-0">
+                <form id="chatForm" onsubmit="handleFormSubmit(event)" class="max-w-3xl mx-auto">
+                    <div class="relative flex items-center">
+                        <input
+                            type="text"
+                            id="userInput"
+                            autocomplete="off"
+                            placeholder="Escreva 'Olá' ou digite sua dúvida de RH..."
+                            class="w-full pl-4 pr-14 py-3.5 text-sm rounded-2xl border border-neutral-300 focus:border-black focus:outline-none transition-colors bg-white text-black placeholder-neutral-400 shadow-2xs"
+                        />
+                        <button
+                            type="submit"
+                            id="sendBtn"
+                            aria-label="Enviar mensagem"
+                            class="absolute right-2 p-2.5 rounded-xl bg-black text-white hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center justify-center"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between mt-2 px-1 text-[11px] text-neutral-400">
+                        <span>Demiplié People & Culture • Respostas oficiais + IA (CLT, Gov.br & Sólides)</span>
+                        <span class="hidden sm:inline">Enter para enviar</span>
+                    </div>
+                </form>
             </div>
         </main>
-
-        <!-- Área de Digitação (Input) -->
-        <footer class="bg-white border-t border-rh-100 px-4 py-3 sm:px-6">
-            <form id="chat-form" onsubmit="handleUserSubmit(event)" class="flex items-center gap-2 sm:gap-3">
-                <div class="relative flex-1">
-                    <input 
-                        type="text" 
-                        id="user-input" 
-                        placeholder="Digite 'olá' ou pergunte algo sobre Recursos Humanos..." 
-                        autocomplete="off"
-                        class="w-full bg-rh-50/70 hover:bg-rh-50 focus:bg-white text-slate-800 placeholder-rh-800/40 text-sm sm:text-base rounded-2xl pl-4 pr-10 py-3 sm:py-3.5 border border-rh-200 focus:border-rh-600 focus:ring-4 focus:ring-rh-500/15 outline-none transition-all"
-                    >
-                    <button type="button" onclick="sendQuickMessage('olá')" title="Enviar saudação 'olá'" class="absolute right-3 top-1/2 -translate-y-1/2 text-rh-500 hover:text-rh-700 p-1 rounded-lg transition-colors cursor-pointer">
-                        <i data-lucide="hand" class="w-4 h-4"></i>
-                    </button>
-                </div>
-                <button 
-                    type="submit" 
-                    id="send-btn"
-                    class="bg-rh-700 hover:bg-rh-800 active:scale-95 text-white font-medium px-4 sm:px-6 py-3 sm:py-3.5 rounded-2xl shadow-md shadow-rh-700/25 flex items-center gap-2 transition-all cursor-pointer shrink-0"
-                >
-                    <span class="hidden sm:inline text-sm">Enviar</span>
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                </button>
-            </form>
-
-            <!-- Rodapé Institucional com Fontes -->
-            <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-1">
-                <div class="flex items-center gap-1.5 flex-wrap justify-center">
-                    <span class="font-semibold text-rh-800">Fontes de Pesquisa:</span>
-                    <a href="https://solides.com.br/blog/" target="_blank" rel="noopener noreferrer" class="text-rh-700 hover:underline font-medium">Sólides</a>
-                    <span>•</span>
-                    <a href="https://www.gov.br/trabalho-e-emprego/pt-br" target="_blank" rel="noopener noreferrer" class="text-rh-700 hover:underline font-medium">Governo Federal (gov.br / MTE)</a>
-                    <span>•</span>
-                    <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm" target="_blank" rel="noopener noreferrer" class="text-rh-700 hover:underline font-medium">Diretrizes da CLT</a>
-                </div>
-                <span class="text-rh-600/80 font-medium">Enciclopédia Quase Humana © RH</span>
-            </div>
-        </footer>
     </div>
 
-    <!-- Modal com Código-Fonte Python (Flask & Streamlit) -->
-    <div id="python-modal" class="fixed inset-0 bg-rh-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6">
-        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-rh-300 overflow-hidden animate-[fadeSlideUp_0.25s_ease-out]">
-            <!-- Header do Modal -->
-            <div class="bg-rh-900 text-white px-5 py-4 flex items-center justify-between">
+    <!-- Modal: Código Python & Integração com Canva -->
+    <div id="pythonModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 backdrop-blur-[2px]">
+        <div class="bg-white border border-black rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Cabeçalho Modal -->
+            <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between bg-black text-white">
                 <div class="flex items-center gap-2.5">
-                    <div class="p-2 bg-rh-700 rounded-xl">
-                        <i data-lucide="terminal" class="w-5 h-5 text-rh-200"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-bold text-base sm:text-lg">Implementação em Python (Streamlit / Web)</h2>
-                        <p class="text-xs text-rh-200">Código pronto para rodar em Python e incorporar no Canva</p>
-                    </div>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                    </svg>
+                    <h3 class="font-semibold text-sm sm:text-base">Implementação em Python & Integração no Canva</h3>
                 </div>
-                <button onclick="closePythonModal()" class="p-2 hover:bg-white/10 rounded-xl text-rh-200 hover:text-white transition-colors cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button onclick="closePythonModal()" class="p-1.5 rounded-lg hover:bg-white/20 transition-colors" aria-label="Fechar modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
                 </button>
             </div>
 
-            <!-- Conteúdo do Modal -->
-            <div class="p-5 overflow-y-auto space-y-4 bg-slate-50 flex-1">
-                <div class="bg-rh-100/80 border border-rh-200 rounded-2xl p-3.5 text-xs sm:text-sm text-rh-950 space-y-1.5">
-                    <p class="font-semibold flex items-center gap-1.5 text-rh-900">
-                        <i data-lucide="info" class="w-4 h-4 text-rh-700"></i>
-                        Como publicar em Python e integrar ao Canva:
-                    </p>
-                    <p>1. Salve o código abaixo como <code class="bg-white px-1.5 py-0.5 rounded font-mono text-rh-800">app_rh.py</code> e instale a biblioteca: <code class="bg-white px-1.5 py-0.5 rounded font-mono text-rh-800">pip install streamlit</code>.</p>
-                    <p>2. Hospede gratuitamente no <strong>Streamlit Community Cloud</strong> ou <strong>Hugging Face Spaces</strong> para gerar um link público.</p>
-                    <p>3. No <strong>Canva</strong>, acesse <em>Apps &rarr; Incorporar (Embed)</em>, cole o link gerado e o chatbot roxo funcionará interativamente dentro da sua apresentação ou site do Canva!</p>
+            <!-- Conteúdo Modal -->
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-neutral-800">
+                <!-- Guia Canva -->
+                <div class="p-4 rounded-xl border border-neutral-200 bg-neutral-50 space-y-2">
+                    <h4 class="font-bold text-black flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-black text-white text-xs flex items-center justify-center">1</span>
+                        Como incorporar este Chatbot no Canva (Site ou Apresentação)
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                        <li>Publique este site HTML ou o servidor Python (via Render, Railway, Streamlit Cloud ou Vercel) para gerar uma <strong>URL pública (link)</strong>.</li>
+                        <li>Abra o seu design do portal interno da <strong>Demiplié no Canva</strong>.</li>
+                        <li>No menu lateral esquerdo do Canva, clique em <strong>Apps</strong> e pesquise por <strong>"Incorporar" (Embed)</strong>.</li>
+                        <li>Cole o link público do chatbot no campo indicado e clique em <strong>Adicionar ao design</strong>.</li>
+                        <li>Publique o site do Canva: os colaboradores poderão conversar com o Assistente de RH diretamente dentro da página da Demiplié de qualquer dispositivo!</li>
+                    </ol>
                 </div>
 
-                <!-- Bloco de Código -->
-                <div class="relative">
-                    <button onclick="copyPythonCode()" id="copy-code-btn" class="absolute right-3 top-3 bg-rh-700 hover:bg-rh-600 text-white text-xs font-medium px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow transition-all cursor-pointer">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        <span>Copiar Código</span>
-                    </button>
-                    <pre id="python-code-block" class="bg-slate-900 text-purple-100 font-mono text-xs p-4 pt-12 rounded-2xl overflow-x-auto leading-relaxed border border-rh-800"><code>import streamlit as st
-import difflib
-import unicodedata
+                <!-- Código Python Completo -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-black flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-black text-white text-xs flex items-center justify-center">2</span>
+                            Código-fonte completo em Python (Flask + Gemini API)
+                        </h4>
+                        <button onclick="copyPythonCode()" id="copyBtn" class="px-3 py-1.5 rounded-xl bg-black text-white text-xs font-medium hover:bg-neutral-800 transition-colors flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span id="copyBtnText">Copiar Código Python</span>
+                        </button>
+                    </div>
+                    <pre id="pythonCodeBlock" class="p-4 rounded-xl bg-black text-neutral-100 text-xs overflow-x-auto leading-relaxed font-mono"><code># app.py — Assistente de RH Demiplié (Python + Flask + Google Gemini)
+# Instalação: pip install flask google-genai
 
-# Configuração da página com tema Roxo
-st.set_page_config(
-    page_title="Enciclopédia Quase Humana - RH",
-    page_icon="💜",
-    layout="centered"
+import os
+import unicodedata
+from flask import Flask, request, jsonify
+from google import genai
+from google.genai import types
+
+app = Flask(__name__)
+
+# Configure sua chave de API: export GEMINI_API_KEY="sua_chave"
+client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+
+SAUDACAO_OFICIAL = (
+    "Olá! Seja bem-vinda(o) ao assistente de RH da Demiplié — "
+    "feito sob medida para acompanhar cada movimento da sua jornada por aqui."
 )
 
-# CSS personalizado para identidade visual Roxa
-st.markdown("""
-&lt;style&gt;
-    .stApp {
-        background-color: #FAF5FF;
+BASE_CONHECIMENTO = [
+    {
+        "pergunta": "O que é um plano de carreira?",
+        "palavras_chave": ["plano de carreira"],
+        "resposta": "É uma estrutura organizada que define os caminhos possíveis para o crescimento do colaborador dentro do setor ou da empresa."
+    },
+    {
+        "pergunta": "Para que serve o Endomarketing?",
+        "palavras_chave": ["endomarketing"],
+        "resposta": "O endomarketing serve para conectar, engajar e alinhar os colaboradores com a cultura da empresa."
+    },
+    {
+        "pergunta": "O que representa a Cultura Organizacional de uma empresa?",
+        "palavras_chave": ["cultura organizacional"],
+        "resposta": "Representa o DNA da empresa, moldando o ambiente de trabalho, decisões, valores, práticas e a inovação."
+    },
+    {
+        "pergunta": "O que caracteriza uma organização como empresa?",
+        "palavras_chave": ["caracteriza uma organizacao", "organizacao como empresa"],
+        "resposta": "Uma empresa é caracterizada pela atividade econômica-social organizada para produzir bens e serviços."
+    },
+    {
+        "pergunta": "Para que serve um Organograma?",
+        "palavras_chave": ["organograma"],
+        "resposta": "Serve para dar visibilidade à estrutura de uma empresa, mostrando como os setores se conectam."
+    },
+    {
+        "pergunta": "O que são Missão, Visão e Valores?",
+        "palavras_chave": ["missao", "visao e valores"],
+        "resposta": (
+            "Missão: a razão de existir, explica o que a empresa faz hoje.\n"
+            "Visão: onde ela quer chegar, descreve o objetivo e metas para alcançar nos próximos anos.\n"
+            "Valores: DNA da empresa, crenças, atitudes e padrões éticos."
+        )
+    },
+    {
+        "pergunta": "O que são desenhos de cargo?",
+        "palavras_chave": ["o que sao desenhos de cargo", "desenhos de cargo"],
+        "resposta": "Desenho de cargos é a descrição detalhada de tudo que envolve uma função dentro da empresa, o que o profissional faz, como faz e com que ferramentas faz."
+    },
+    {
+        "pergunta": "O que o Desenho de Cargo dirá para o funcionário?",
+        "palavras_chave": ["dira para o funcionario", "desenho de cargo dira"],
+        "resposta": "descreve a função dele dentro da empresa, diz com quem ele deve se relacionar e para que o trabalho dele serve."
+    },
+    {
+        "pergunta": "Qual a diferença entre Salário e Remuneração?",
+        "palavras_chave": ["salario e remuneracao", "diferenca entre salario"],
+        "resposta": "Salário é o valor fixo pago diretamente para o empregador, enquanto a remuneração é a soma do salário com os benefícios e ganhos adicionais."
+    },
+    {
+        "pergunta": "O que é uma Requisição de Pessoal?",
+        "palavras_chave": ["requisicao de pessoal"],
+        "resposta": "É um documento formal utilizado pelos gestores para solicitar ao departamento de Recursos Humanos a abertura de uma vaga de emprego na empresa."
+    },
+    {
+        "pergunta": "Durante o tempo de um funcionário dentro de uma empresa, em quais momentos exames médicos podem e devem ser feitos pela organização?",
+        "palavras_chave": ["exames medicos", "exame medico", "periodico"],
+        "resposta": "Periódico a cada 1 ano, para quem atua com riscos ocupacionais ou tem doenças crônicas ou a cada 2 anos para demais funcionários."
+    },
+    {
+        "pergunta": "Para que serve a dinâmica em um processo seletivo?",
+        "palavras_chave": ["dinamica", "processo seletivo"],
+        "resposta": "Serve para avaliar o comportamento do entrevistado, como ele se comunica e age."
+    },
+    {
+        "pergunta": "Quais os tipos de recrutamento?",
+        "palavras_chave": ["tipos de recrutamento"],
+        "resposta": "Os tipos são interno, externo e misto."
+    },
+    {
+        "pergunta": "O que é Recrutamento e Seleção?",
+        "palavras_chave": ["recrutamento e selecao"],
+        "resposta": "É o conjunto usado pelo departamento de Recursos Humanos para atrair, avaliar e contratar os profissionais mais adequados para preencher uma vaga na empresa."
+    },
+    {
+        "pergunta": "Dê 4 exemplos de Canais de Comunicação dentro de uma empresa?",
+        "palavras_chave": ["canais de comunicacao", "4 exemplos"],
+        "resposta": "Murais, reuniões, intranet e redes sociais internas."
     }
-    .header-box {
-        background: linear-gradient(135deg, #581C87, #7E22CE);
-        padding: 1.5rem;
-        border-radius: 1rem;
-        color: white;
-        margin-bottom: 1.5rem;
-    }
-    .header-box h1 {
-        color: white;
-        margin: 0;
-        font-size: 1.6rem;
-    }
-    .header-box p {
-        color: #E9D5FF;
-        margin: 0.3rem 0 0 0;
-        font-size: 0.9rem;
-    }
-&lt;/style&gt;
-&lt;div class="header-box"&gt;
-    &lt;h1&gt;💜 Enciclopédia Quase Humana - RH&lt;/h1&gt;
-    &lt;p&gt;Fontes: Sólides, Governo Federal e diretrizes da CLT&lt;/p&gt;
-&lt;/div&gt;
-""", unsafe_allow_html=True)
+]
 
-# Base de Conhecimento Oficial do Professor/Aluno
-BASE_CONHECIMENTO = {
-    "o que caracteriza o crescimento horizontal e o crescimento vertical dentro de uma empresa":
-        "vertical: Crescimento linear, de cargos com mais responsabilidade e remuneração. horizontal: Evolução dentro do mesmo cargo, com mais complexidade e remuneração.",
-    "qual a definicao de cbo":
-        "CBO é a classificação Brasileira de ocupações, onde mostra toda a definição de um cargo.",
-    "o que sao as normas regulamentadoras":
-        "as normas regulamentadoras é o'que garante às empresas funcionarem com a devida segurança, como por um exemplo garantindo a integridade física.",
-    "qual a principal funcao do setor de recursos humanos dentro de uma empresa":
-        "a função dos recursos humanos é alcançar os objetivos sem deixar com que o colaborador seja incompreendido, e consiga participar nas tomadas de decisões",
-    "para que serve um epi":
-        "O EPI serve para a prevenção de acidentes de trabalho ao colaborador, podendo ser de uso único ou individual",
-    "o que e burnout":
-        "burnout é quando o colaborador entra em um estado de exaustão física e mental, causado pelo alto nível de estresse no trabalho",
-    "qual a finalidade de uma organizacao":
-        "com uma organização você consegue, medir a produtividade, usar como forma de planejamento e utilizar da melhor forma o tempo",
-    "quais sao os tipos de empresas":
-        "os tipos de empresas são as públicas, privadas e de capital misto",
-    "o que e um organograma":
-        "O organograma é a representação gráfica da divisão do trabalho, responsabilidade, autoridade e hierarquia da empresa",
-    "o que e ergonomia":
-        "ergonomia é o meio de trabalho sendo mudado para garantir o bem estar tanto físico como mental do colaborador",
-    "o que sao riscos ocupacionais":
-        "são situações ou fontes de risco como materiais químicos, que podem gerar danos e prejuízos ao colaborador, a empresa e ao meio ambiente",
-    "o que e plano de carreira":
-        "o plano de carreira é o'que define os possíveis meios crescimento dentro de uma empresa ou setor"
-}
+def normalizar(texto: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", texto.lower().strip())
+    return "".join(c for c in nfkd if not unicodedata.combining(c))
 
-def normalizar_texto(texto: str) -> str:
-    texto = texto.lower().strip()
-    texto = ''.join(
-        c for c in unicodedata.normalize('NFD', texto)
-        if unicodedata.category(c) != 'Mn'
+@app.route("/chat", methods=["POST"])
+def chat():
+    mensagem = request.json.get("mensagem", "").strip()
+    norm = normalizar(mensagem).rstrip("!?.")
+
+    # 1. Verifica saudação
+    if norm in ["ola", "oi", "ola demipli", "ola demiplie"]:
+        return jsonify({"resposta": SAUDACAO_OFICIAL, "fonte": "Demiplié RH"})
+
+    # 2. Busca nas 15 perguntas pré-prontas
+    for item in BASE_CONHECIMENTO:
+        if norm == normalizar(item["pergunta"]).rstrip("?"):
+            return jsonify({"resposta": item["resposta"], "fonte": "Manual Oficial Demiplié"})
+        if any(chave in norm for chave in item["palavras_chave"]):
+            return jsonify({"resposta": item["resposta"], "fonte": "Manual Oficial Demiplié"})
+
+    # 3. Consulta especialista via Gemini (CLT, Gov.br e Sólides)
+    instrucao_sistema = (
+        "Você é o especialista de Recursos Humanos da Demiplié (empresa de produção "
+        "de roupas esportivas para ballet, natação e corrida). Responda em português "
+        "de forma clara, acolhedora e objetiva, baseando-se exclusivamente nas diretrizes "
+        "da CLT (Consolidação das Leis do Trabalho), portais do Governo Federal (gov.br / MTE) "
+        "e boas práticas de gestão de pessoas da Sólides. Ao final, cite a fonte consultada."
     )
-    for pontuacao in ["?", "!", ".", ",", ";", ":"]:
-        texto = texto.replace(pontuacao, "")
-    return texto
 
-def responder_rh(pergunta_usuario: str) -> str:
-    norm = normalizar_texto(pergunta_usuario)
-    
-    # Gatilho exato de saudação
-    saudacoes = ["ola", "oi", "bom dia", "boa tarde", "boa noite", "e ai"]
-    if norm in saudacoes or norm.startswith("ola "):
-        return "Olá, seja bem vinda(o) a sua enciclopédia quase humana :D"
-    
-    # Busca por correspondência exata ou similaridade
-    if norm in BASE_CONHECIMENTO:
-        return BASE_CONHECIMENTO[norm]
-        
-    perguntas = list(BASE_CONHECIMENTO.keys())
-    similares = difflib.get_close_matches(norm, perguntas, n=1, cutoff=0.55)
-    if similares:
-        return BASE_CONHECIMENTO[similares[0]]
-        
-    return (
-        "Essa pergunta não está na minha lista rápida, mas segundo as diretrizes da "
-        "CLT, Governo Federal (MTE) e Sólides, recomenda-se consultar a legislação "
-        "trabalhista vigente ou reformular com palavras-chave como: CBO, EPI, Burnout, "
-        "Organograma, Ergonomia, Plano de Carreira ou Normas Regulamentadoras."
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=mensagem,
+        config=types.GenerateContentConfig(
+            system_instruction=instrucao_sistema,
+            tools=[{"google_search": {}}]
+        )
     )
+    return jsonify({"resposta": response.text, "fonte": "CLT • Gov.br • Sólides"})
 
-# Histórico de chat
-if "mensagens" not in st.session_state:
-    st.session_state.mensagens = []
-
-for msg in st.session_state.mensagens:
-    with st.chat_message(msg["role"]):
-        st.markdown(msg["content"])
-
-if prompt := st.chat_input("Digite 'olá' ou sua dúvida de Recursos Humanos..."):
-    st.session_state.mensagens.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.markdown(prompt)
-        
-    resposta = responder_rh(prompt)
-    st.session_state.mensagens.append({"role": "assistant", "content": resposta})
-    with st.chat_message("assistant"):
-        st.markdown(resposta)
-</code></pre>
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)</code></pre>
                 </div>
-            </div>
-
-            <!-- Footer do Modal -->
-            <div class="bg-white px-5 py-3 border-t border-slate-200 flex justify-end">
-                <button onclick="closePythonModal()" class="bg-rh-800 hover:bg-rh-900 text-white text-sm font-medium px-5 py-2 rounded-xl transition-colors cursor-pointer">
-                    Fechar
-                </button>
             </div>
         </div>
     </div>
 
-    <!-- Lógica JavaScript do Chatbot -->
+    <!-- Toast de Notificação -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-black text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+        Código copiado para a área de transferência!
+    </div>
+
     <script>
         // =========================================================================
-        // 1. BASE DE CONHECIMENTO OFICIAL E PALAVRAS-CHAVE
+        // 1. BASE DE CONHECIMENTO OFICIAL DEMIPLIÉ (15 PERGUNTAS & RESPOSTAS EXATAS)
         // =========================================================================
-        const KNOWLEDGE_BASE = [
+        const GREETING_RESPONSE = "Olá! Seja bem-vinda(o) ao assistente de RH da Demiplié — feito sob medida para acompanhar cada movimento da sua jornada por aqui.";
+
+        const FAQ_ITEMS = [
             {
-                question: "O que caracteriza o crescimento horizontal e o crescimento vertical dentro de uma empresa?",
-                answer: "vertical: Crescimento linear, de cargos com mais responsabilidade e remuneração. horizontal: Evolução dentro do mesmo cargo, com mais complexidade e remuneração.",
-                keywords: ["crescimento horizontal", "crescimento vertical", "horizontal e vertical", "vertical e horizontal", "crescimento dentro de uma empresa"]
+                id: 1,
+                question: "O que é um plano de carreira?",
+                keywords: ["plano de carreira"],
+                answer: "É uma estrutura organizada que define os caminhos possíveis para o crescimento do colaborador dentro do setor ou da empresa."
             },
             {
-                question: "Qual a definição de CBO?",
-                answer: "CBO é a classificação Brasileira de ocupações, onde mostra toda a definição de um cargo.",
-                keywords: ["cbo", "classificacao brasileira de ocupacoes", "definicao de cbo"]
+                id: 2,
+                question: "Para que serve o Endomarketing?",
+                keywords: ["endomarketing"],
+                answer: "O endomarketing serve para conectar, engajar e alinhar os colaboradores com a cultura da empresa."
             },
             {
-                question: "O que são as normas regulamentadoras?",
-                answer: "as normas regulamentadoras é o'que garante às empresas funcionarem com a devida segurança, como por um exemplo garantindo a integridade física.",
-                keywords: ["normas regulamentadoras", "norma regulamentadora", "nrs", "nr"]
+                id: 3,
+                question: "O que representa a Cultura Organizacional de uma empresa?",
+                keywords: ["cultura organizacional"],
+                answer: "Representa o DNA da empresa, moldando o ambiente de trabalho, decisões, valores, práticas e a inovação."
             },
             {
-                question: "Qual a principal função do setor de Recursos Humanos dentro de uma empresa?",
-                answer: "a função dos recursos humanos é alcançar os objetivos sem deixar com que o colaborador seja incompreendido, e consiga participar nas tomadas de decisões",
-                keywords: ["principal funcao do setor de recursos humanos", "funcao dos recursos humanos", "funcao do rh", "principal funcao do rh", "papel do rh"]
+                id: 4,
+                question: "O que caracteriza uma organização como empresa?",
+                keywords: ["caracteriza uma organizacao", "organizacao como empresa", "caracteriza uma empresa"],
+                answer: "Uma empresa é caracterizada pela atividade econômica-social organizada para produzir bens e serviços."
             },
             {
-                question: "Para que serve um EPI?",
-                answer: "O EPI serve para a prevenção de acidentes de trabalho ao colaborador, podendo ser de uso único ou individual",
-                keywords: ["epi", "equipamento de protecao individual", "para que serve um epi"]
+                id: 5,
+                question: "Para que serve um Organograma?",
+                keywords: ["organograma"],
+                answer: "Serve para dar visibilidade à estrutura de uma empresa, mostrando como os setores se conectam."
             },
             {
-                question: "O que é burnout?",
-                answer: "burnout é quando o colaborador entra em um estado de exaustão física e mental, causado pelo alto nível de estresse no trabalho",
-                keywords: ["burnout", "sindrome de burnout", "exaustao fisica e mental"]
+                id: 6,
+                question: "O que são Missão, Visão e Valores?",
+                keywords: ["missao", "visao e valores", "missao visao"],
+                answer: "Missão: a razão de existir, explica o que a empresa faz hoje.\nVisão: onde ela quer chegar, descreve o objetivo e metas para alcançar nos próximos anos.\nValores: DNA da empresa, crenças, atitudes e padrões éticos."
             },
             {
-                question: "Qual a finalidade de uma organização?",
-                answer: "com uma organização você consegue, medir a produtividade, usar como forma de planejamento e utilizar da melhor forma o tempo",
-                keywords: ["finalidade de uma organizacao", "finalidade da organizacao", "objetivo de uma organizacao"]
+                id: 7,
+                question: "O que são desenhos de cargo?",
+                keywords: ["o que sao desenhos de cargo", "desenhos de cargo", "desenho de cargos"],
+                answer: "Desenho de cargos é a descrição detalhada de tudo que envolve uma função dentro da empresa, o que o profissional faz, como faz e com que ferramentas faz."
             },
             {
-                question: "Quais são os tipos de empresas?",
-                answer: "os tipos de empresas são as públicas, privadas e de capital misto",
-                keywords: ["tipos de empresas", "tipos de empresa", "publicas privadas"]
+                id: 8,
+                question: "O que o Desenho de Cargo dirá para o funcionário?",
+                keywords: ["dira para o funcionario", "desenho de cargo dira", "diz para o funcionario"],
+                answer: "descreve a função dele dentro da empresa, diz com quem ele deve se relacionar e para que o trabalho dele serve."
             },
             {
-                question: "O que é um organograma?",
-                answer: "O organograma é a representação gráfica da divisão do trabalho, responsabilidade, autoridade e hierarquia da empresa",
-                keywords: ["organograma", "representacao grafica da divisao"]
+                id: 9,
+                question: "Qual a diferença entre Salário e Remuneração?",
+                keywords: ["salario e remuneracao", "diferenca entre salario"],
+                answer: "Salário é o valor fixo pago diretamente para o empregador, enquanto a remuneração é a soma do salário com os benefícios e ganhos adicionais."
             },
             {
-                question: "O que é ergonomia?",
-                answer: "ergonomia é o meio de trabalho sendo mudado para garantir o bem estar tanto físico como mental do colaborador",
-                keywords: ["ergonomia", "ergonomico"]
+                id: 10,
+                question: "O que é uma Requisição de Pessoal?",
+                keywords: ["requisicao de pessoal"],
+                answer: "É um documento formal utilizado pelos gestores para solicitar ao departamento de Recursos Humanos a abertura de uma vaga de emprego na empresa."
             },
             {
-                question: "O que são riscos ocupacionais?",
-                answer: "são situações ou fontes de risco como materiais químicos, que podem gerar danos e prejuízos ao colaborador, a empresa e ao meio ambiente",
-                keywords: ["riscos ocupacionais", "risco ocupacional"]
+                id: 11,
+                question: "Durante o tempo de um funcionário dentro de uma empresa, em quais momentos exames médicos podem e devem ser feitos pela organização?",
+                keywords: ["exames medicos", "exame medico", "periodico", "riscos ocupacionais"],
+                answer: "Periódico a cada 1 ano, para quem atua com riscos ocupacionais ou tem doenças crônicas ou a cada 2 anos para demais funcionários."
             },
             {
-                question: "O que é plano de carreira?",
-                answer: "o plano de carreira é o'que define os possíveis meios crescimento dentro de uma empresa ou setor",
-                keywords: ["plano de carreira", "planos de carreira"]
+                id: 12,
+                question: "Para que serve a dinâmica em um processo seletivo?",
+                keywords: ["dinamica", "processo seletivo"],
+                answer: "Serve para avaliar o comportamento do entrevistado, como ele se comunica e age."
+            },
+            {
+                id: 13,
+                question: "Quais os tipos de recrutamento?",
+                keywords: ["tipos de recrutamento"],
+                answer: "Os tipos são interno, externo e misto."
+            },
+            {
+                id: 14,
+                question: "O que é Recrutamento e Seleção?",
+                keywords: ["recrutamento e selecao"],
+                answer: "É o conjunto usado pelo departamento de Recursos Humanos para atrair, avaliar e contratar os profissionais mais adequados para preencher uma vaga na empresa."
+            },
+            {
+                id: 15,
+                question: "Dê 4 exemplos de Canais de Comunicação dentro de uma empresa?",
+                keywords: ["canais de comunicacao", "4 exemplos"],
+                answer: "Murais, reuniões, intranet e redes sociais internas."
             }
         ];
 
         // =========================================================================
-        // 2. INICIALIZAÇÃO DA INTERFACE E CHIPS DE PERGUNTAS
-        // =========================================================================
-        let chipsExpanded = false;
-
-        window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            renderQuickChips();
-            document.getElementById('user-input').focus();
-        });
-
-        function renderQuickChips() {
-            const container = document.getElementById('quick-chips');
-            container.innerHTML = '';
-
-            // Chip especial de Saudação "Olá"
-            const helloBtn = document.createElement('button');
-            helloBtn.type = 'button';
-            helloBtn.className = 'shrink-0 bg-rh-700 hover:bg-rh-800 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm transition-all cursor-pointer flex items-center gap-1';
-            helloBtn.innerHTML = '<span>👋 Olá</span>';
-            helloBtn.onclick = () => sendQuickMessage('olá');
-            container.appendChild(helloBtn);
-
-            // Chips das 12 perguntas pré-definidas
-            KNOWLEDGE_BASE.forEach((item) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'shrink-0 bg-white hover:bg-rh-100 text-rh-900 border border-rh-200 hover:border-rh-400 text-xs font-medium px-3 py-1.5 rounded-full transition-all cursor-pointer shadow-2xs';
-                btn.textContent = item.question;
-                btn.onclick = () => sendQuickMessage(item.question);
-                container.appendChild(btn);
-            });
-        }
-
-        function toggleAllQuestions() {
-            const container = document.getElementById('quick-chips');
-            const toggleBtn = document.getElementById('toggle-chips-btn');
-            chipsExpanded = !chipsExpanded;
-
-            if (chipsExpanded) {
-                container.classList.remove('overflow-x-auto');
-                container.classList.add('flex-wrap', 'max-h-36', 'overflow-y-auto');
-                toggleBtn.textContent = 'Recolher';
-            } else {
-                container.classList.add('overflow-x-auto');
-                container.classList.remove('flex-wrap', 'max-h-36', 'overflow-y-auto');
-                toggleBtn.textContent = 'Ver todas (13)';
-            }
-        }
-
-        // =========================================================================
-        // 3. NORMALIZAÇÃO E CORRESPONDÊNCIA INTELIGENTE (NLP BÁSICO)
+        // 2. NORMALIZAÇÃO E BUSCA INTELIGENTE NA BASE DE CONHECIMENTO
         // =========================================================================
         function normalizeText(text) {
             return text
                 .toLowerCase()
                 .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "") // Remove acentos
-                .replace(/[?!.,;:()'"´`]/g, "")   // Remove pontuações
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^\w\s]/g, "")
                 .replace(/\s+/g, " ")
                 .trim();
         }
 
-        // Calcula similaridade de Dice (bigramas) entre duas strings
-        function calculateSimilarity(str1, str2) {
-            if (str1 === str2) return 1.0;
-            if (str1.length < 2 || str2.length < 2) return 0.0;
+        function matchPredefinedAnswer(userText) {
+            const norm = normalizeText(userText);
 
-            const bigrams1 = new Map();
-            for (let i = 0; i < str1.length - 1; i++) {
-                const bigram = str1.substring(i, i + 2);
-                bigrams1.set(bigram, (bigrams1.get(bigram) || 0) + 1);
-            }
-
-            let intersection = 0;
-            for (let i = 0; i < str2.length - 1; i++) {
-                const bigram = str2.substring(i, i + 2);
-                const count = bigrams1.get(bigram) || 0;
-                if (count > 0) {
-                    bigrams1.set(bigram, count - 1);
-                    intersection++;
-                }
-            }
-
-            return (2.0 * intersection) / (str1.length + str2.length - 2);
-        }
-
-        function findPredefinedMatch(userMessage) {
-            const normInput = normalizeText(userMessage);
-
-            // 1. Verificar gatilho exato de saudação
-            const greetings = ["ola", "oi", "bom dia", "boa tarde", "boa noite", "ola tudo bem", "oi tudo bem"];
-            if (greetings.includes(normInput) || /^ola\b/.test(normInput) || /^oi\b/.test(normInput)) {
+            // Verifica saudação "olá" e variações
+            const greetings = ["ola", "oi", "ola demiplie", "oi demiplie", "ola rh", "oi rh"];
+            if (greetings.includes(norm)) {
                 return {
-                    answer: "Olá, seja bem vinda(o) a sua enciclopédia quase humana :D",
-                    sourceTag: "Saudação Oficial"
+                    answer: GREETING_RESPONSE,
+                    badge: "Atendimento Demiplié"
                 };
             }
 
-            // 2. Verificar correspondência exata na base de conhecimento
-            for (const item of KNOWLEDGE_BASE) {
-                if (normalizeText(item.question) === normInput) {
+            // 1º Passo: Correspondência exata com uma das 15 perguntas
+            for (const item of FAQ_ITEMS) {
+                if (norm === normalizeText(item.question)) {
                     return {
                         answer: item.answer,
-                        sourceTag: "Base de Conhecimento RH"
+                        badge: `Manual de RH Demiplié • Tópico #${item.id}`
                     };
                 }
             }
 
-            // 3. Verificar correspondência por palavras-chave específicas
-            for (const item of KNOWLEDGE_BASE) {
-                for (const kw of item.keywords) {
-                    // Evita falso positivo para palavras muito curtas como "nr" ou "epi" se não forem palavras inteiras
-                    const regex = new RegExp(`\\b${kw}\\b`, 'i');
-                    if (regex.test(normInput)) {
-                        return {
-                            answer: item.answer,
-                            sourceTag: "Base de Conhecimento RH"
-                        };
-                    }
+            // 2º Passo: Desempate específico entre perguntas 7 e 8 (Desenho de Cargo)
+            if (norm.includes("desenho de cargo") || norm.includes("desenhos de cargo")) {
+                if (norm.includes("dira") || norm.includes("funcionario") || norm.includes("diz")) {
+                    return { answer: FAQ_ITEMS[7].answer, badge: "Manual de RH Demiplié • Tópico #8" };
+                }
+                return { answer: FAQ_ITEMS[6].answer, badge: "Manual de RH Demiplié • Tópico #7" };
+            }
+
+            // 3º Passo: Desempate específico entre perguntas 13 e 14 (Recrutamento)
+            if (norm.includes("recrutamento")) {
+                if (norm.includes("tipos")) {
+                    return { answer: FAQ_ITEMS[12].answer, badge: "Manual de RH Demiplié • Tópico #13" };
+                }
+                if (norm.includes("selecao") || norm.includes("o que e")) {
+                    return { answer: FAQ_ITEMS[13].answer, badge: "Manual de RH Demiplié • Tópico #14" };
                 }
             }
 
-            // 4. Verificar similaridade textual (>= 0.62)
-            let bestMatch = null;
-            let highestScore = 0;
-
-            for (const item of KNOWLEDGE_BASE) {
-                const score = calculateSimilarity(normInput, normalizeText(item.question));
-                if (score > highestScore) {
-                    highestScore = score;
-                    bestMatch = item;
+            // 4º Passo: Correspondência flexível por palavras-chave
+            for (const item of FAQ_ITEMS) {
+                if (item.keywords.some(kw => norm.includes(kw))) {
+                    return {
+                        answer: item.answer,
+                        badge: `Manual de RH Demiplié • Tópico #${item.id}`
+                    };
                 }
-            }
-
-            if (bestMatch && highestScore >= 0.62) {
-                return {
-                    answer: bestMatch.answer,
-                    sourceTag: "Base de Conhecimento RH"
-                };
             }
 
             return null;
         }
 
         // =========================================================================
-        // 4. INTEGRAÇÃO COM A API DO GEMINI PARA PERGUNTAS ABERTAS DE RH
+        // 3. INTEGRAÇÃO COM GEMINI API (CLT, GOVERNO FEDERAL E SÓLIDES)
         // =========================================================================
-        async function fetchGeminiRHResponse(userQuestion) {
-            const apiKey = ""; // Fornecido automaticamente pelo ambiente em tempo de execução
+        async function fetchGeminiHRResponse(userQuery) {
+            const apiKey = ""; // Injetado automaticamente em tempo de execução
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
-            const systemPrompt = `Você é a "Enciclopédia Quase Humana", um especialista didático em Recursos Humanos e legislação trabalhista brasileira.
-Responda à pergunta do aluno de RH de forma clara, acolhedora, objetiva e educativa (em português do Brasil).
-Baseie suas respostas exclusivamente nas diretrizes da CLT (Consolidação das Leis do Trabalho), nos portais oficiais do Governo Federal (gov.br / Ministério do Trabalho e Emprego) e nas boas práticas de gestão de pessoas divulgadas pela Sólides.
-Ao final da resposta, cite brevemente qual dessas fontes fundamenta a explicação. Se a pergunta fugir totalmente do tema de Recursos Humanos, trabalho ou gestão de pessoas, oriente gentilmente o aluno a fazer perguntas relacionadas a RH.`;
+            const systemPrompt = `Você é o Especialista de Recursos Humanos da Demiplié, uma empresa moderna de produção de roupas esportivas (ballet, natação, corrida e performance).
+Sua missão é responder às dúvidas trabalhistas e de gestão de pessoas dos colaboradores da Demiplié de forma acolhedora, clara, precisa e objetiva em Português do Brasil.
+
+DIRETRIZES OBRIGATÓRIAS DE PESQUISA E CONTEÚDO:
+1. Baseie suas respostas estritamente na legislação trabalhista brasileira vigente (CLT - Consolidação das Leis do Trabalho), nos portais oficiais do Governo Federal (gov.br / Ministério do Trabalho e Emprego) e nas metodologias e boas práticas de RH da Sólides.
+2. Estruture a resposta de maneira limpa e fácil de ler (use parágrafos curtos ou tópicos simples).
+3. Ao final de toda resposta, inclua uma linha discreta citando a referência consultada (ex.: "Fonte de referência: CLT / Portal Gov.br / Sólides").
+4. Caso a pergunta não tenha relação com Recursos Humanos, trabalho ou ambiente corporativo, informe educadamente que você é o assistente exclusivo de RH da Demiplié.`;
 
             const payload = {
-                contents: [{ parts: [{ text: userQuestion }] }],
+                contents: [{ parts: [{ text: userQuery }] }],
                 tools: [{ "google_search": {} }],
                 systemInstruction: {
                     parts: [{ text: systemPrompt }]
                 }
             };
 
-            const delays = [1000, 2000, 4000, 8000];
+            // Retry com Exponential Backoff (1s, 2s, 4s)
+            const delays = [1000, 2000, 4000];
             for (let attempt = 0; attempt <= delays.length; attempt++) {
                 try {
                     const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(payload)
                     });
 
                     if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
+                        throw new Error(`HTTP ${response.status}`);
                     }
 
                     const result = await response.json();
@@ -615,230 +631,281 @@ Ao final da resposta, cite brevemente qual dessas fontes fundamenta a explicaç�
                     const text = candidate?.content?.parts?.[0]?.text;
 
                     if (text) {
-                        // Extrair eventuais fontes da pesquisa
                         let sources = [];
-                        const groundingMetadata = candidate.groundingMetadata;
-                        if (groundingMetadata && groundingMetadata.groundingAttributions) {
-                            sources = groundingMetadata.groundingAttributions
-                                .map(attr => ({
-                                    uri: attr.web?.uri,
-                                    title: attr.web?.title
-                                }))
-                                .filter(s => s.uri && s.title);
+                        const attributions = candidate?.groundingMetadata?.groundingAttributions;
+                        if (Array.isArray(attributions)) {
+                            sources = attributions
+                                .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
+                                .filter(s => s.uri && s.title)
+                                .slice(0, 3);
                         }
-                        return { text, sources };
-                    } else {
-                        throw new Error("Resposta vazia da API");
+                        return { answer: text, sources };
                     }
+                    throw new Error("Resposta vazia da API");
                 } catch (err) {
-                    if (attempt < delays.length) {
-                        await new Promise(resolve => setTimeout(resolve, delays[attempt]));
-                    } else {
+                    if (attempt === delays.length) {
                         return {
-                            text: "No momento não consegui consultar a base online complementar, mas você pode me perguntar sobre: crescimento horizontal e vertical, CBO, Normas Regulamentadoras (NRs), função do RH, EPI, Burnout, organização, tipos de empresas, organograma, ergonomia, riscos ocupacionais ou plano de carreira!",
+                            answer: "No momento não consegui consultar a base externa da CLT e do Governo Federal. Por favor, tente novamente em instantes ou selecione um dos 15 tópicos oficiais no menu lateral.",
                             sources: []
                         };
                     }
+                    await new Promise(resolve => setTimeout(resolve, delays[attempt]));
                 }
             }
         }
 
         // =========================================================================
-        // 5. GERENCIAMENTO DE MENSAGENS E UI DO CHAT
+        // 4. RENDERIZAÇÃO DA INTERFACE E INTERAÇÕES DO CHAT
         // =========================================================================
-        function sendQuickMessage(text) {
-            const input = document.getElementById('user-input');
-            input.value = text;
-            handleUserSubmit(new Event('submit'));
-        }
+        const chatMessagesEl = document.getElementById("chatMessages");
+        const userInputEl = document.getElementById("userInput");
+        const sendBtnEl = document.getElementById("sendBtn");
 
-        async function handleUserSubmit(event) {
-            event.preventDefault();
-            const input = document.getElementById('user-input');
-            const sendBtn = document.getElementById('send-btn');
-            const message = input.value.trim();
+        function renderFaqSidebar(filter = "") {
+            const container = document.getElementById("faqListContainer");
+            const normFilter = normalizeText(filter);
+            container.innerHTML = "";
 
-            if (!message) return;
+            const filtered = FAQ_ITEMS.filter(item =>
+                normalizeText(item.question).includes(normFilter) ||
+                String(item.id) === normFilter
+            );
 
-            // Limpa input e desabilita temporariamente durante processamento
-            input.value = '';
-            input.disabled = true;
-            sendBtn.disabled = true;
-
-            // 1. Renderiza mensagem do aluno
-            appendMessage('user', message);
-
-            // 2. Verifica primeiro na base pré-pronta (gatilhos e 12 perguntas)
-            const predefined = findPredefinedMatch(message);
-
-            if (predefined) {
-                // Pequeno atraso natural para sensação de conversa fluida
-                const typingId = appendTypingIndicator();
-                setTimeout(() => {
-                    removeElement(typingId);
-                    appendMessage('bot', predefined.answer, predefined.sourceTag);
-                    input.disabled = false;
-                    sendBtn.disabled = false;
-                    input.focus();
-                }, 320);
-            } else {
-                // 3. Caso seja outra pergunta de RH, consulta o Gemini fundamentado em CLT, Gov.br e Sólides
-                const typingId = appendTypingIndicator();
-                const aiResult = await fetchGeminiRHResponse(message);
-                removeElement(typingId);
-                appendMessage('bot', aiResult.text, 'IA RH • Fontes: Sólides, Gov.br & CLT', aiResult.sources);
-                input.disabled = false;
-                sendBtn.disabled = false;
-                input.focus();
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-xs text-neutral-400 text-center py-6">Nenhum tópico encontrado.</p>`;
+                return;
             }
+
+            filtered.forEach(item => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => {
+                    sendPredefinedMessage(item.question);
+                    if (window.innerWidth < 1024) toggleSidebar();
+                };
+                btn.className = "w-full text-left p-2.5 rounded-xl border border-transparent hover:border-neutral-300 hover:bg-neutral-50 transition-all group flex items-start gap-2.5";
+                btn.innerHTML = `
+                    <span class="w-5 h-5 rounded-md bg-neutral-100 group-hover:bg-black group-hover:text-white text-black text-[11px] font-semibold flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                        ${item.id}
+                    </span>
+                    <span class="text-xs text-neutral-700 group-hover:text-black leading-snug font-medium">
+                        ${escapeHtml(item.question)}
+                    </span>
+                `;
+                container.appendChild(btn);
+            });
         }
 
-        function formatMessageHTML(text) {
-            // Escapa HTML básico para segurança e formata negrito simples (**texto**) e quebras de linha
-            let safe = text
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;");
-            safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            safe = safe.replace(/\n/g, '<br>');
+        function filterFaqList(value) {
+            renderFaqSidebar(value);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function formatBotText(text) {
+            // Formata negritos (**texto**) e quebras de linha preservando segurança XSS
+            let safe = escapeHtml(text);
+            safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-black">$1</strong>');
+            safe = safe.replace(/\n/g, "<br>");
             return safe;
         }
 
-        function appendMessage(sender, text, tag = '', sources = []) {
-            const chatContainer = document.getElementById('chat-container');
-            const wrapper = document.createElement('div');
-            wrapper.className = `flex items-start gap-3 message-anim ${sender === 'user' ? 'justify-end' : 'max-w-2xl'}`;
-
-            const timeNow = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-
-            if (sender === 'user') {
-                wrapper.innerHTML = `
-                    <div class="bg-rh-700 text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-sm max-w-[82%] sm:max-w-lg">
-                        <p class="text-sm sm:text-[15px] leading-relaxed">${formatMessageHTML(text)}</p>
-                        <span class="text-[10px] text-rh-200 mt-1 block text-right">${timeNow} • Aluno(a)</span>
-                    </div>
-                    <div class="w-9 h-9 rounded-2xl bg-rh-200 text-rh-900 flex items-center justify-center shrink-0 shadow-sm mt-0.5 font-semibold">
-                        <i data-lucide="user" class="w-5 h-5"></i>
-                    </div>
-                `;
-            } else {
-                let sourcesHTML = '';
-                if (sources && sources.length > 0) {
-                    const uniqueSources = sources.slice(0, 3);
-                    sourcesHTML = `
-                        <div class="mt-2 pt-2 border-t border-rh-200/80 flex flex-wrap gap-1.5">
-                            ${uniqueSources.map(s => `
-                                <a href="${s.uri}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] bg-white/80 hover:bg-white text-rh-800 px-2 py-0.5 rounded-md border border-rh-200 transition-colors">
-                                    <i data-lucide="external-link" class="w-2.5 h-2.5"></i>
-                                    <span class="truncate max-w-[160px]">${s.title}</span>
-                                </a>
-                            `).join('')}
-                        </div>
-                    `;
-                }
-
-                wrapper.innerHTML = `
-                    <div class="w-9 h-9 rounded-2xl bg-rh-700 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                        <i data-lucide="bot" class="w-5 h-5"></i>
-                    </div>
-                    <div class="bg-rh-100/90 text-rh-950 border border-rh-200 rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm max-w-[85%] sm:max-w-xl">
-                        <p class="text-sm sm:text-[15px] leading-relaxed">${formatMessageHTML(text)}</p>
-                        ${sourcesHTML}
-                        <div class="flex items-center justify-between gap-3 mt-1.5">
-                            <span class="text-[10px] text-rh-700/80 font-medium">${tag ? tag : 'Enciclopédia RH'}</span>
-                            <span class="text-[10px] text-rh-700/60">${timeNow}</span>
-                        </div>
-                    </div>
-                `;
-            }
-
-            chatContainer.appendChild(wrapper);
-            lucide.createIcons();
-            chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
-        }
-
-        function appendTypingIndicator() {
-            const chatContainer = document.getElementById('chat-container');
-            const id = 'typing-' + Date.now();
-            const wrapper = document.createElement('div');
-            wrapper.id = id;
-            wrapper.className = 'flex items-start gap-3 message-anim max-w-xs';
+        function appendUserMessage(text) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "max-w-3xl mx-auto flex justify-end";
             wrapper.innerHTML = `
-                <div class="w-9 h-9 rounded-2xl bg-rh-700 text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <i data-lucide="bot" class="w-5 h-5"></i>
-                </div>
-                <div class="bg-rh-100 border border-rh-200 rounded-2xl rounded-tl-sm px-4 py-3.5 shadow-sm flex items-center gap-1.5">
-                    <span class="w-2 h-2 bg-rh-600 rounded-full typing-dot"></span>
-                    <span class="w-2 h-2 bg-rh-600 rounded-full typing-dot"></span>
-                    <span class="w-2 h-2 bg-rh-600 rounded-full typing-dot"></span>
+                <div class="max-w-[85%] sm:max-w-[75%] bg-black text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-xs">
+                    <p class="text-sm leading-relaxed whitespace-pre-wrap">${escapeHtml(text)}</p>
                 </div>
             `;
-            chatContainer.appendChild(wrapper);
-            lucide.createIcons();
-            chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
+            chatMessagesEl.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function appendBotMessage(text, badge = "", sources = []) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "max-w-3xl mx-auto";
+
+            let sourcesHtml = "";
+            if (sources && sources.length > 0) {
+                const links = sources.map(s => `
+                    <a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full border border-neutral-200 hover:border-black text-neutral-600 hover:text-black transition-colors">
+                        <span>↗ ${escapeHtml(s.title)}</span>
+                    </a>
+                `).join("");
+                sourcesHtml = `<div class="mt-3 pt-2.5 border-t border-neutral-100 flex flex-wrap gap-1.5">${links}</div>`;
+            }
+
+            const badgeHtml = badge
+                ? `<div class="mb-1.5 flex items-center gap-1.5">
+                       <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-700">${escapeHtml(badge)}</span>
+                   </div>`
+                : "";
+
+            wrapper.innerHTML = `
+                <div class="flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                        <span class="font-bold text-sm tracking-tighter">D</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="bg-white border border-neutral-200 rounded-2xl rounded-tl-sm p-4 sm:p-5 shadow-2xs">
+                            ${badgeHtml}
+                            <div class="text-sm leading-relaxed text-neutral-900">${formatBotText(text)}</div>
+                            ${sourcesHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+            chatMessagesEl.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function showTypingIndicator() {
+            const id = "typing-" + Date.now();
+            const wrapper = document.createElement("div");
+            wrapper.id = id;
+            wrapper.className = "max-w-3xl mx-auto";
+            wrapper.innerHTML = `
+                <div class="flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center shrink-0">
+                        <span class="font-bold text-sm tracking-tighter">D</span>
+                    </div>
+                    <div class="bg-white border border-neutral-200 rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-black typing-dot"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-black typing-dot"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-black typing-dot"></span>
+                        <span class="text-xs text-neutral-400 ml-1">Consultando base RH (CLT, Gov.br & Sólides)...</span>
+                    </div>
+                </div>
+            `;
+            chatMessagesEl.appendChild(wrapper);
+            scrollToBottom();
             return id;
         }
 
-        function removeElement(id) {
+        function removeTypingIndicator(id) {
             const el = document.getElementById(id);
             if (el) el.remove();
         }
 
-        function resetChat() {
-            const chatContainer = document.getElementById('chat-container');
-            chatContainer.innerHTML = `
-                <div class="flex items-start gap-3 message-anim max-w-2xl">
-                    <div class="w-9 h-9 rounded-2xl bg-rh-700 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                        <i data-lucide="bot" class="w-5 h-5"></i>
-                    </div>
-                    <div class="bg-rh-100/90 text-rh-950 border border-rh-200 rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
-                        <p class="text-sm sm:text-[15px] leading-relaxed">
-                            Conversa reiniciada! 💜<br>
-                            Digite <strong>"olá"</strong> ou escolha qualquer dúvida de Recursos Humanos abaixo.
-                        </p>
-                        <span class="text-[10px] text-rh-700/70 mt-1.5 block font-medium">Assistente Virtual • Base RH & IA</span>
-                    </div>
-                </div>
-            `;
-            lucide.createIcons();
+        function scrollToBottom() {
+            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        }
+
+        async function processUserMessage(rawMessage) {
+            const text = rawMessage.trim();
+            if (!text) return;
+
+            appendUserMessage(text);
+            userInputEl.value = "";
+            userInputEl.disabled = true;
+            sendBtnEl.disabled = true;
+
+            // Verifica primeiro na base exata da Demiplié (saudação + 15 perguntas)
+            const matched = matchPredefinedAnswer(text);
+
+            if (matched) {
+                setTimeout(() => {
+                    appendBotMessage(matched.answer, matched.badge);
+                    userInputEl.disabled = false;
+                    sendBtnEl.disabled = false;
+                    userInputEl.focus();
+                }, 220);
+                return;
+            }
+
+            // Se for uma nova dúvida de RH, aciona Gemini com diretrizes CLT, Gov.br e Sólides
+            const typingId = showTypingIndicator();
+            const aiResult = await fetchGeminiHRResponse(text);
+            removeTypingIndicator(typingId);
+
+            appendBotMessage(aiResult.answer, "Especialista RH • CLT, Gov.br & Sólides", aiResult.sources);
+            userInputEl.disabled = false;
+            sendBtnEl.disabled = false;
+            userInputEl.focus();
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            processUserMessage(userInputEl.value);
+        }
+
+        function sendPredefinedMessage(text) {
+            processUserMessage(text);
+        }
+
+        function clearChat() {
+            const firstMessage = chatMessagesEl.firstElementChild;
+            chatMessagesEl.innerHTML = "";
+            if (firstMessage) {
+                chatMessagesEl.appendChild(firstMessage);
+            }
         }
 
         // =========================================================================
-        // 6. CONTROLES DO MODAL DE CÓDIGO PYTHON
+        // 5. CONTROLES DE MENU MOBILE E MODAL PYTHON/CANVA
         // =========================================================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            const overlay = document.getElementById("sidebarOverlay");
+            const isClosed = sidebar.classList.contains("-translate-x-full");
+
+            if (isClosed) {
+                sidebar.classList.remove("-translate-x-full");
+                overlay.classList.remove("hidden");
+            } else {
+                sidebar.classList.add("-translate-x-full");
+                overlay.classList.add("hidden");
+            }
+        }
+
         function openPythonModal() {
-            const modal = document.getElementById('python-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            const modal = document.getElementById("pythonModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
         }
 
         function closePythonModal() {
-            const modal = document.getElementById('python-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            const modal = document.getElementById("pythonModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
         }
 
         function copyPythonCode() {
-            const codeText = document.getElementById('python-code-block').innerText;
-            const textarea = document.createElement('textarea');
+            const codeText = document.getElementById("pythonCodeBlock").innerText;
+            const textarea = document.createElement("textarea");
             textarea.value = codeText;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
             document.body.appendChild(textarea);
             textarea.select();
-            document.execCommand('copy');
+            try {
+                document.execCommand("copy");
+                showToast("Código Python copiado com sucesso!");
+            } catch (err) {
+                showToast("Não foi possível copiar automaticamente.");
+            }
             document.body.removeChild(textarea);
-
-            const btn = document.getElementById('copy-code-btn');
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copiado!</span>`;
-            btn.classList.replace('bg-rh-700', 'bg-emerald-600');
-            lucide.createIcons();
-
-            setTimeout(() => {
-                btn.innerHTML = originalHTML;
-                btn.classList.replace('bg-emerald-600', 'bg-rh-700');
-                lucide.createIcons();
-            }, 2000);
         }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("opacity-0");
+            setTimeout(() => {
+                toast.classList.add("opacity-0");
+            }, 2500);
+        }
+
+        // Inicialização ao carregar a página
+        window.addEventListener("DOMContentLoaded", () => {
+            renderFaqSidebar();
+            userInputEl.focus();
+        });
     </script>
 </body>
 </html>
